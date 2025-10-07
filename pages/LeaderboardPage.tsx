@@ -5,6 +5,19 @@ import type { LeaderboardUser } from '../types';
 import { TrophyIcon, UsersIcon } from '../components/Icons';
 
 
+const colorClassMap: Record<string, { bg: string; text: string }> = {
+    amber: { bg: 'bg-amber-100', text: 'text-amber-600' },
+    slate: { bg: 'bg-slate-100', text: 'text-slate-600' },
+    orange: { bg: 'bg-orange-100', text: 'text-orange-600' },
+    emerald: { bg: 'bg-emerald-100', text: 'text-emerald-600' },
+    rose: { bg: 'bg-rose-100', text: 'text-rose-600' },
+    sky: { bg: 'bg-sky-100', text: 'text-sky-600' },
+    indigo: { bg: 'bg-indigo-100', text: 'text-indigo-600' },
+    teal: { bg: 'bg-teal-100', text: 'text-teal-600' },
+    purple: { bg: 'bg-purple-100', text: 'text-purple-600' },
+    cyan: { bg: 'bg-cyan-100', text: 'text-cyan-600' },
+};
+
 const PodiumCard: React.FC<{ user: LeaderboardUser, rank: number }> = ({ user, rank }) => {
     const rankStyles = {
         1: { border: 'border-amber-400', shadow: 'shadow-amber-200', text: 'text-amber-500', tag: 'bg-amber-400 text-white', yTranslate: 'transform -translate-y-4' },
@@ -13,10 +26,11 @@ const PodiumCard: React.FC<{ user: LeaderboardUser, rank: number }> = ({ user, r
     };
     const style = rankStyles[rank as keyof typeof rankStyles];
     
+    const colorClasses = colorClassMap[user.color] ?? colorClassMap.amber;
     return (
         <div className={`relative bg-white rounded-2xl p-6 text-center border-2 ${style.border} shadow-lg ${style.shadow} ${style.yTranslate} transition-transform hover:scale-105`}>
             <div className={`absolute -top-3 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${style.tag}`}>{rank}</div>
-            <div className={`w-20 h-20 rounded-full bg-${user.color}-100 mx-auto flex items-center justify-center text-3xl font-bold text-${user.color}-600 mb-4`}>
+            <div className={`w-20 h-20 rounded-full mx-auto flex items-center justify-center text-3xl font-bold mb-4 ${colorClasses.bg} ${colorClasses.text}`}>
                 {user.initials}
             </div>
             <h3 className="font-bold text-gray-800 text-lg">{user.name}</h3>
@@ -28,20 +42,23 @@ const PodiumCard: React.FC<{ user: LeaderboardUser, rank: number }> = ({ user, r
     )
 };
 
-const LeaderboardRow: React.FC<{ user: LeaderboardUser }> = ({ user }) => (
-    <div className={`flex items-center p-4 rounded-lg ${user.rank === 1 ? 'bg-gradient-to-r from-amber-300 to-yellow-400 text-white' : 'bg-white'}`}>
-        <div className={`w-10 text-center font-bold ${user.rank === 1 ? 'text-white' : 'text-gray-600'}`}>{user.rank}</div>
-        <div className="flex items-center flex-1 ml-4">
-            <div className={`w-10 h-10 rounded-full bg-${user.color}-100 flex items-center justify-center font-bold text-${user.color}-600`}>{user.initials}</div>
-            <div className="ml-4">
-                <p className={`font-semibold ${user.rank === 1 ? 'text-white' : 'text-gray-800'}`}>{user.name}</p>
-                <p className={`text-sm ${user.rank === 1 ? 'text-yellow-100' : 'text-gray-500'}`}>{user.department}</p>
+const LeaderboardRow: React.FC<{ user: LeaderboardUser }> = ({ user }) => {
+    const colorClasses = colorClassMap[user.color] ?? colorClassMap.amber;
+    return (
+        <div className={`flex items-center p-4 rounded-lg ${user.rank === 1 ? 'bg-gradient-to-r from-amber-300 to-yellow-400 text-white' : 'bg-white'}`}>
+            <div className={`w-10 text-center font-bold ${user.rank === 1 ? 'text-white' : 'text-gray-600'}`}>{user.rank}</div>
+            <div className="flex items-center flex-1 ml-4">
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${colorClasses.bg} ${colorClasses.text}`}>{user.initials}</div>
+                <div className="ml-4">
+                    <p className={`font-semibold ${user.rank === 1 ? 'text-white' : 'text-gray-800'}`}>{user.name}</p>
+                    <p className={`text-sm ${user.rank === 1 ? 'text-yellow-100' : 'text-gray-500'}`}>{user.department}</p>
+                </div>
             </div>
+            <div className={`w-24 text-right font-bold text-lg ${user.rank === 1 ? 'text-white' : 'text-cyan-600'}`}>{user.score}</div>
+            {user.rank === 1 && <span className="ml-4 bg-white text-amber-500 font-bold px-3 py-1 rounded-full text-xs">Top 1</span>}
         </div>
-        <div className={`w-24 text-right font-bold text-lg ${user.rank === 1 ? 'text-white' : 'text-cyan-600'}`}>{user.score}</div>
-        {user.rank === 1 && <span className="ml-4 bg-white text-amber-500 font-bold px-3 py-1 rounded-full text-xs">Top 1</span>}
-    </div>
-);
+    );
+};
 
 
 const LeaderboardPage: React.FC = () => {
