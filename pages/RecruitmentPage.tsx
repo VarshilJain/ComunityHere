@@ -71,7 +71,7 @@ const RecruitmentPage: React.FC = () => {
         <div className="container mx-auto px-6 py-12">
             <div className="mb-12">
                 <div className="flex items-center space-x-4">
-                    <div className="bg-cyan-500 text-white p-4 rounded-xl"><ClipboardDocumentListIcon className="w-8 h-8"/></div>
+                    <div className="bg-brand-600 text-white p-4 rounded-xl"><ClipboardDocumentListIcon className="w-8 h-8"/></div>
                     <div>
                         <h1 className="text-4xl font-bold text-gray-800">Committee Recruitment</h1>
                         <p className="text-gray-500 mt-1">Join student committees and make an impact</p>
@@ -87,9 +87,9 @@ const RecruitmentPage: React.FC = () => {
             </div>
 
             <div className="flex items-center space-x-2 mb-8">
-                <button onClick={() => setFilter('All')} className={`px-4 py-2 rounded-lg font-semibold ${filter === 'All' ? 'bg-cyan-500 text-white' : 'bg-white text-gray-600'}`}>All</button>
-                <button onClick={() => setFilter('Active')} className={`px-4 py-2 rounded-lg font-semibold ${filter === 'Active' ? 'bg-cyan-500 text-white' : 'bg-white text-gray-600'}`}>Active ({activeCount})</button>
-                <button onClick={() => setFilter('Closed')} className={`px-4 py-2 rounded-lg font-semibold ${filter === 'Closed' ? 'bg-cyan-500 text-white' : 'bg-white text-gray-600'}`}>Closed ({closedCount})</button>
+                <button onClick={() => setFilter('All')} className={`px-4 py-2 rounded-lg font-semibold ${filter === 'All' ? 'bg-brand-600 text-white' : 'bg-white text-gray-600'}`}>All</button>
+                <button onClick={() => setFilter('Active')} className={`px-4 py-2 rounded-lg font-semibold ${filter === 'Active' ? 'bg-brand-600 text-white' : 'bg-white text-gray-600'}`}>Active ({activeCount})</button>
+                <button onClick={() => setFilter('Closed')} className={`px-4 py-2 rounded-lg font-semibold ${filter === 'Closed' ? 'bg-brand-600 text-white' : 'bg-white text-gray-600'}`}>Closed ({closedCount})</button>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
